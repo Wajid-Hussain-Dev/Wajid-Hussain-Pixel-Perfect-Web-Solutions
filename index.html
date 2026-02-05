@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Wajid Hussain | Professional Web Developer & Designer</title>
+    <meta name="description" content="I build fast, modern, and high-conversion websites for businesses. Specialized in React, Next.js, and performance optimization.">
+    <meta name="keywords" content="Web Developer, UI/UX Designer, React Developer, Business Websites, SEO Optimization, Wajid Hussain Portfolio">
+    <meta name="author" content="Wajid Hussain">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --orange: #D9480F; 
+            --black: #000000;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: #e5e5e5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 10px; }
+
+        .perspective-2000 { perspective: 2000px; }
+        .preserve-3d { transform-style: preserve-3d; backface-visibility: hidden; }
+        
+        /* Performance optimization for 3D */
+        .will-change-3d {
+            will-change: transform, opacity;
+            transform: translateZ(0);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 40px rgba(217, 72, 15, 0.5);
+        }
+
+        .bg-orange-brand { background-color: var(--orange); }
+        .text-orange-brand { color: var(--orange); }
+        .border-orange-brand { border-color: var(--orange); }
+
+        .bg-grid-pattern {
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0),
+                linear-gradient(to right, rgba(255,255,255,0.01) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 50px 50px, 100px 100px, 100px 100px;
+        }
+
+        .token-keyword { color: #d57e3c; font-weight: 700; }
+        .token-string { color: #8ba870; }
+        .token-property { color: #b08cc9; }
+        .token-number { color: #6db1de; }
+
+        #cursor-glow {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(217, 72, 15, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+        }
+
+        @media (max-width: 1024px) {
+            #cursor-glow { display: none; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/": "https://esm.sh/react@18.3.1/",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+    "framer-motion": "https://esm.sh/framer-motion@11.0.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="antialiased bg-grid-pattern">
+    <div id="cursor-glow"></div>
+    <div id="root"></div>
+    <script>
+        const glow = document.getElementById('cursor-glow');
+        let request = null;
+        window.addEventListener('mousemove', (e) => {
+            if (request) cancelAnimationFrame(request);
+            request = requestAnimationFrame(() => {
+                glow.style.transform = `translate(${e.clientX - 350}px, ${e.clientY - 350}px)`;
+            });
+        });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
